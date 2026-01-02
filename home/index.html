@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Story Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #111;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    background: #ff7a18;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.nav-links {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+}
+
+.nav-links input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-outline {
+    border: 1px solid #000;
+    padding: 6px 14px;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.signup {
+    font-weight: bold;
+}
+
+/* ================= HERO ================= */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px;
+    background: #fdecdc;
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+.hero-text h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.btn-dark {
+    background: black;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.hero-text small a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.hero-art {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.comment {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    width: 260px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ================= MUST READ SLIDER (ADDED) ================= */
+.must-read {
+    padding: 70px 80px;
+    background: #f7f7f7;
+}
+
+.must-read-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.must-read-header h2 {
+    font-size: 32px;
+}
+
+.slider-controls button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.slider-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.slider-wrapper {
+    overflow: hidden;
+}
+
+.slider-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s ease;
+}
+
+.must-card {
+    min-width: 260px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.must-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.must-card-content {
+    padding: 16px;
+}
+
+.must-card-content h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.must-card-content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.must-card-content a {
+    text-decoration: none;
+    color: #ff7a18;
+    font-weight: bold;
+}
+
+/* ================= FANFICTION ================= */
+.fanfiction {
+    padding: 60px;
+    background: #dbe4ff;
+}
+
+.fanfiction h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.book-row {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+}
+
+.book {
+    min-width: 140px;
+    height: 200px;
+    background: #444;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ================= GENRES ================= */
+.genres {
+    padding: 80px;
+}
+
+.genres h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.genres p {
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.genre-card {
+    background: #f5f5f5;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ================= STORIES ================= */
+.stories {
+    padding: 80px;
+    background: #fdecdc;
+}
+
+.stories h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.stories p {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.stories h3 {
+    margin: 30px 0 20px;
+}
+
+/* ================= FOOTER (UNCHANGED) ================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-art {
+        margin-top: 30px;
+    }
+
+    .must-read {
+        padding: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">W</div>
+    <div class="nav-links">
+        <a href="#">Browse</a>
+        <a href="#">Community</a>
+        <input type="text" placeholder="Search">
+    </div>
+    <div class="nav-actions">
+        <a href="#">Write</a>
+        <button class="btn-outline">Download app</button>
+        <a href="#">Log in</a>
+        <a href="#" class="signup">Sign up</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Come for the story.<br>Stay for the connection.</h1>
+        <p>Stories better than streaming and comments sections better than your group chat.</p>
+        <button class="btn-dark">Get started</button><br>
+        <small>Already have an account? <a href="#">Log in</a></small>
+    </div>
+
+    <div class="hero-art">
+        <div class="comment">From banter to BREAKUP in two paragraphs 😭</div>
+        <div class="comment">What in the Wattpad?! (I love it)</div>
+    </div>
+</section>
+
+<!-- MUST READ SLIDER (ADDED) -->
+<section class="must-read">
+    <div class="must-read-header">
+        <h2>Must Read</h2>
+        <div class="slider-controls">
+            <button class="prev">‹</button>
+            <button class="next">›</button>
+        </div>
+    </div>
+
+    <div class="slider-wrapper">
+        <div class="slider-track">
+            <div class="must-card">
+                <img src="https://picsum.photos/400/300?1">
+                <div class="must-card-content">
+                    <h3>Code Blue</h3>
+                    <p>A gripping medical romance.</p>
+                    <a href="#">Read More →</a>
+                </div>
+            </div>
+
+            <div class="must-card">
+                <img src="https://picsum.photos/400/300?2">
+                <div class="must-card-content">
+                    <h3>Havoc</h3>
+                    <p>Dark secrets and obsession.</p>
+                    <a href="#">Read More →</a>
+                </div>
+            </div>
+
+            <div class="must-card">
+                <img src="https://picsum.photos/400/300?3">
+                <div class="must-card-content">
+                    <h3>Zelda</h3>
+                    <p>Fantasy meets fate.</p>
+                    <a href="#">Read More →</a>
+                </div>
+            </div>
+
+            <div class="must-card">
+                <img src="https://picsum.photos/400/300?4">
+                <div class="must-card-content">
+                    <h3>Dust & Bones</h3>
+                    <p>A haunting survival tale.</p>
+                    <a href="#">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FANFICTION -->
+<section class="fanfiction">
+    <h2>Must-read Fanfiction</h2>
+    <div class="book-row">
+        <div class="book">CODE BLUE</div>
+        <div class="book">THE THINKER</div>
+        <div class="book">HAVOC</div>
+        <div class="book">ZELDA</div>
+        <div class="book">DUST & BONES</div>
+    </div>
+</section>
+
+<!-- GENRES -->
+<section class="genres">
+    <h2>All the genres. All the tropes. All you.</h2>
+    <p>Find your next favorite read, no matter your mood or vibe.</p>
+
+    <div class="genre-grid">
+        <div class="genre-card">Romance</div>
+        <div class="genre-card">LGBTQ+</div>
+        <div class="genre-card">Werewolf</div>
+        <div class="genre-card">Fantasy</div>
+        <div class="genre-card">Fanfiction</div>
+        <div class="genre-card">Wattpad Originals</div>
+        <div class="genre-card">New Adult</div>
+        <div class="genre-card">Short Story</div>
+    </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories">
+    <h2>Where stories become fandoms</h2>
+    <p>Start writing where creators grow together.</p>
+
+    <h3>Read. Watch. Obsess.</h3>
+    <div class="book-row">
+        <div class="book">SIDELINED</div>
+        <div class="book">AFTER</div>
+        <div class="book">CLASS E</div>
+        <div class="book">CHASING RED</div>
+        <div class="book">FLOAT</div>
+    </div>
+</section>
+
+<footer>
+    © 2025 Story Platform – Educational UI Clone
+</footer>
+
+<script>
+/* ===== MUST READ SLIDER LOGIC ===== */
+document.querySelectorAll('.must-read').forEach(slider => {
+    const track = slider.querySelector('.slider-track');
+    const cards = slider.querySelectorAll('.must-card');
+    const prevBtn = slider.querySelector('.prev');
+    const nextBtn = slider.querySelector('.next');
+
+    let index = 0;
+    const cardWidth = 280;
+
+    function updateSlider(){
+        track.style.transform = `translateX(-${index * cardWidth}px)`;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index >= cards.length - Math.floor(slider.offsetWidth / cardWidth);
+    }
+
+    nextBtn.onclick = () => { index++; updateSlider(); };
+    prevBtn.onclick = () => { index--; updateSlider(); };
+
+    updateSlider();
+});
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Footer Clone</title>
+<style>
+    body{
+        margin:0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+        background:#2f2d4e;
+        color:#ffffff;
+        padding:60px 80px 30px;
+    }
+
+    .footer-top {
+        display:grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+        gap:40px;
+    }
+
+    .footer h3 {
+        font-size:16px;
+        margin-bottom:15px;
+    }
+
+    .footer a {
+        display:block;
+        color:#cfcfe6;
+        text-decoration:none;
+        margin-bottom:10px;
+        font-size:14px;
+    }
+
+    .footer a:hover {
+        color:#ffffff;
+    }
+
+    /* Left brand */
+    .footer-brand img {
+        width:160px;
+        margin-bottom:20px;
+    }
+
+    .social-icons {
+        display:flex;
+        gap:15px;
+        margin:15px 0;
+    }
+
+    .social-icons span {
+        width:32px;
+        height:32px;
+        background:#44426a;
+        border-radius:6px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:14px;
+        cursor:pointer;
+    }
+
+    .copyright {
+        font-size:13px;
+        color:#bdbde0;
+        margin-top:20px;
+    }
+
+    /* App download */
+    .app-box img {
+        width:150px;
+        margin-bottom:10px;
+        display:block;
+        cursor:pointer;
+    }
+
+    .qr-box {
+        background:white;
+        padding:10px;
+        border-radius:10px;
+        text-align:center;
+    }
+
+    .qr-box img {
+        width:120px;
+    }
+
+    .qr-box p {
+        font-size:12px;
+        color:#333;
+        margin-top:8px;
+    }
+
+    /* Bottom */
+    .footer-bottom {
+        border-top:1px solid #4b4975;
+        margin-top:40px;
+        padding-top:20px;
+        text-align:center;
+        font-size:13px;
+        color:#cfcfe6;
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+        .footer-top{
+            grid-template-columns:1fr 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <!-- BRAND -->
+        <div class="footer-brand">
+            <h2>GoodNovel</h2>
+            <p>Follow Us:</p>
+
+            <div class="social-icons">
+                <span>F</span>
+                <span>T</span>
+                <span>I</span>
+                <span>Y</span>
+            </div>
+
+            <div class="copyright">
+                Copyright © 2025 GoodNovel<br>
+                <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+
+        <!-- HOT GENRES -->
+        <div>
+            <h3>Hot Genres</h3>
+            <a href="#">Romance</a>
+            <a href="#">Werewolf</a>
+            <a href="#">Mafia</a>
+            <a href="#">System</a>
+            <a href="#">Fantasy</a>
+            <a href="#">Urban</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div>
+            <h3>Contact us</h3>
+            <a href="#">About Us</a>
+            <a href="#">Help & Suggestion</a>
+            <a href="#">Business</a>
+        </div>
+
+        <!-- RESOURCES -->
+        <div>
+            <h3>Resources</h3>
+            <a href="#">Download Apps</a>
+            <a href="#">Writer Benefit</a>
+            <a href="#">Content Policy</a>
+            <a href="#">Keywords</a>
+            <a href="#">Hot Searches</a>
+            <a href="#">Book Review</a>
+            <a href="#">FanFiction</a>
+        </div>
+
+        <!-- DOWNLOAD -->
+        <div>
+            <h3>Community</h3>
+            <a href="#">Facebook Group</a>
+
+            <div class="app-box">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+            </div>
+
+            <div class="qr-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg">
+                <p>SCAN CODE<br>TO READ ON APP</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Partners: BueNovela | MegaNovel | GoodFM | GoodShort
+    </div>
+
+</footer>
+
+</body>
+</html>
